@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmo Burbuja - Ordenamiento y Búsqueda</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles"></div>
+    
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-sort-amount-up"></i>
+                <span>Algoritmo Burbuja</span>
+            </div>
+            <div class="nav-links">
+                <a href="#ingreso"><i class="fas fa-edit"></i> Ingreso</a>
+                <a href="#resultados"><i class="fas fa-chart-bar"></i> Resultados</a>
+                <a href="#visualizacion"><i class="fas fa-circle"></i> Visualización</a>
+                <a href="#codigo"><i class="fas fa-code"></i> Código</a>
+                <a href="#diagrama"><i class="fas fa-project-diagram"></i> Diagrama</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header con animación -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title-animation">
+                    <span class="title-icon"><i class="fas fa-sort-numeric-up"></i></span>
+                    ALGORITMO DE ORDENAMIENTO BURBUJA
+                </h1>
+                <p class="subtitle">Sistema Interactivo de Ordenamiento y Búsqueda de Números Enteros</p>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Orden Ascendente</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>Orden Descendente</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-search"></i>
+                        <span>Búsqueda Secuencial</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Sección de Ingreso de Números -->
+            <section id="ingreso" class="section input-section">
+                <div class="section-header">
+                    <i class="fas fa-edit section-icon"></i>
+                    <h2>Ingreso de Números Enteros</h2>
+                </div>
+                
+                <div class="input-container">
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-hashtag input-icon"></i>
+                            <input type="number" id="numeroInput" placeholder="Ingrese un número entero..." class="number-input">
+                        </div>
+                        <button onclick="agregarNumero()" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Agregar Número
+                        </button>
+                        <button onclick="agregarMultiples()" class="btn btn-secondary">
+                            <i class="fas fa-random"></i> Generar Aleatorios
+                        </button>
+                    </div>
+                    
+                    <div id="numerosActuales" class="numeros-display">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No hay números ingresados aún</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Ordenamiento -->
+            <section id="ordenamiento" class="section sort-section">
+                <div class="section-header">
+                    <i class="fas fa-sort section-icon"></i>
+                    <h2>Ordenamiento y Búsqueda</h2>
+                </div>
+                
+                <div class="sort-controls">
+                    <button onclick="ordenarAscendente()" class="btn btn-sort-asc">
+                        <i class="fas fa-arrow-up"></i> Ordenar Ascendente
+                    </button>
+                    <button onclick="ordenarDescendente()" class="btn btn-sort-desc">
+                        <i class="fas fa-arrow-down"></i> Ordenar Descendente
+                    </button>
+                    
+                    <div class="search-box">
+                        <div class="input-wrapper">
+                            <i class="fas fa-search input-icon"></i>
+                            <input type="number" id="buscarInput" placeholder="Número a buscar..." class="number-input">
+                        </div>
+                        <button onclick="buscarNumero()" class="btn btn-search">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="resultadoBusqueda" class="search-result"></div>
+            </section>
+
+            <!-- Sección de Resultados -->
+            <section id="resultados" class="section results-section">
+                <div class="section-header">
+                    <i class="fas fa-chart-bar section-icon"></i>
+                    <h2>Reporte Final de Resultados</h2>
+                </div>
+                
+                <div class="results-grid">
+                    <!-- Resultado Ascendente -->
+                    <div class="result-card card-asc">
+                        <div class="card-header">
+                            <i class="fas fa-arrow-up"></i>
+                            <h3>Orden Ascendente</h3>
+                        </div>
+                        <div id="ascendenteResult" class="card-numbers">
+                            <div class="empty-result">
+                                <p>Esperando ordenamiento...</p>
+                            </div>
+                        </div>
+                        <div id="comparacionesAsc" class="card-stats"></div>
+                    </div>
+                    
+                    <!-- Resultado Descendente -->
+                    <div class="result-card card-desc">
+                        <div class="card-header">
+                            <i class="fas fa-arrow-down"></i>
+                            <h3>Orden Descendente</h3>
+                        </div>
+                        <div id="descendenteResult" class="card-numbers">
+                            <div class="empty-result">
+                                <p>Esperando ordenamiento...</p>
+                            </div>
+                        </div>
+                        <div id="comparacionesDesc" class="card-stats"></div>
+                    </div>
+                </div>
+                
+                <div id="pasosBusqueda" class="search-stats"></div>
+            </section>
+
+            <!-- Sección Visualización Circular -->
+            <section id="visualizacion" class="section visual-section">
+                <div class="section-header">
+                    <i class="fas fa-circle section-icon"></i>
+                    <h2>Visualización Gráfica Circular</h2>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="circleCanvas"></canvas>
+                </div>
+                <button onclick="dibujarCirculos()" class="btn btn-visual">
+                    <i class="fas fa-sync-alt"></i> Actualizar Visualización
+                </button>
+            </section>
+
+            <!-- Sección de Prueba de Escritorio -->
+            <section id="prueba" class="section test-section">
+                <div class="section-header">
+                    <i class="fas fa-pencil-alt section-icon"></i>
+                    <h2>Prueba de Escritorio del Diagrama de Flujo</h2>
+                </div>
+                <div id="pruebaEscritorio" class="desktop-test">
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>Realice un ordenamiento para ver la prueba de escritorio</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Código Java -->
+            <section id="codigo" class="section code-section">
+                <div class="section-header">
+                    <i class="fas fa-code section-icon"></i>
+                    <h2>Código del Programa en Java</h2>
+                </div>
+                <button onclick="mostrarCodigo()" class="btn btn-code">
+                    <i class="fas fa-eye"></i> 
+                    <span id="btnCodigoText">Mostrar Código Java</span>
+                </button>
+                <pre id="codigoJava" style="display: none;"></pre>
+            </section>
+
+            <!-- Sección de Diagrama de Flujo -->
+            <section id="diagrama" class="section diagram-section">
+                <div class="section-header">
+                    <i class="fas fa-project-diagram section-icon"></i>
+                    <h2>Diagrama de Flujo del Algoritmo</h2>
+                </div>
+                <div class="diagram-container">
+                    <div class="diagram-svg">
+                        <!-- Diagrama de flujo inline SVG -->
+                        <svg viewBox="0 0 800 1200" id="diagramaFlujo">
+                            <!-- Aquí irá el diagrama generado -->
+                        </svg>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2026 Algoritmo de Ordenamiento Burbuja - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script src="js/bubbleSort.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
